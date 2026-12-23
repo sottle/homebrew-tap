@@ -2,10 +2,9 @@ cask "sottle" do
   version "0.5.0-beta.2"
   sha256 "13ed8e04aeb514aba48f8524289c1c58174e53834f2ed8d902ad1267b63957b6"
 
-  url "https://github.com/sottle/sottle/releases/download/v#{version}/Sottle-#{version}-arm64.dmg",
-      verified: "github.com/sottle/sottle/"
+  url "https://github.com/sottle/sottle/releases/download/v#{version}/Sottle-#{version}-arm64.dmg"
   name "Sottle"
-  desc "Local-first knowledge archive and MCP memory layer for macOS"
+  desc "Local-first knowledge archive and MCP memory layer"
   homepage "https://sottle.app/"
 
   livecheck do
@@ -16,15 +15,15 @@ cask "sottle" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Sottle.app"
 
-  postflight do
+  postflight_steps do
     # Beta builds are ad-hoc signed until Apple Developer ID notarization is enabled.
-    system_command "/usr/bin/xattr",
-                   args:         ["-dr", "com.apple.quarantine", "#{appdir}/Sottle.app"],
-                   must_succeed: false
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "#{appdir}/Sottle.app"],
+        must_succeed: false
   end
 
   zap trash: [
