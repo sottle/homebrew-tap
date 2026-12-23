@@ -22,7 +22,7 @@ cask "sottle" do
   postflight_steps do
     # Beta builds are ad-hoc signed until Apple Developer ID notarization is enabled.
     run "/usr/bin/xattr",
-        args:         ["-dr", "com.apple.quarantine", "#{appdir}/Sottle.app"],
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Sottle.app"],
         must_succeed: false
   end
 
