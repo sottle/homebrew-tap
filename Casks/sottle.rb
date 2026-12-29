@@ -1,6 +1,6 @@
 cask "sottle" do
-  version "0.6.0-beta.2"
-  sha256 "57e5fc4359817514bd158d1233640b2b1a818d09b24b8d4449268f20d85d5a48"
+  version "0.6.0-beta.5"
+  sha256 "352d62914b7f61a63ad9bd35e51ad40d404018ab5c816fd274b2e9a916c3e6fe"
 
   url "https://github.com/sottle/sottle/releases/download/v#{version}/Sottle-#{version}-arm64.dmg"
   name "Sottle"
